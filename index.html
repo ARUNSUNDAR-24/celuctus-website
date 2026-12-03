@@ -1,610 +1,274 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#090911">
     <title>CELUCTUS | Design & Print</title>
-
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <!-- ================= NAVIGATION ================= -->
+<nav>
+    <a href="#home" class="brand">
+        <img src="logo.png" alt="CELUCTUS Logo">
+    </a>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
 
-    <nav>
-
-        <a href="#home" class="brand">
-            <img src="logo.png" alt="CELUCTUS Logo">
-        </a>
-
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#work">Our Work</a>
-            <a href="#contact">Contact</a>
-        </div>
-
-    </nav>
-
-
-    <!-- ================= HOME ================= -->
-
-    <section id="home" class="home">
-
-        <div class="home-content">
-
-            <p class="small-title">
-                DESIGN • PRINT • CREATE
-            </p>
-
-            <h1>
-                Where Creativity Begins
-            </h1>
-
-            <p class="home-description">
-                We turn ideas into creative designs and quality
-                prints for events, businesses and everyday moments.
-            </p>
-
-            <div class="home-buttons">
-
-                <a href="#services" class="button">
-                    Explore Services
-                </a>
-
-                <a href="#contact" class="button secondary-button">
-                    Contact Us
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= ABOUT ================= -->
-
-    <section id="about" class="section about">
-
-        <h2>About CELUCTUS</h2>
-
-        <p>
-            CELUCTUS is a student-driven design and printing initiative
-            focused on transforming ideas into creative and meaningful
-            visual designs.
+<section id="home" class="home">
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+    <div class="home-content reveal">
+        <p class="small-title">DESIGN • PRINT • CREATE</p>
+        <h1>Where Creativity Begins</h1>
+        <p class="home-description">
+            We turn ideas into creative designs and quality prints
+            for events, businesses and everyday moments.
         </p>
+        <div class="home-buttons">
+            <a href="#services" class="button">Explore Services</a>
+            <a href="#contact" class="button secondary-button">Contact Us</a>
+        </div>
+    </div>
+    <div class="hero-orbit"></div>
+</section>
 
-        <p>
-            From digital designs to quality printing, we aim to provide
-            simple, creative and reliable solutions for individuals,
-            businesses, events and organizations.
-        </p>
+<section id="about" class="section about reveal">
+    <p class="eyebrow">WHO WE ARE</p>
+    <h2>About CELUCTUS</h2>
+    <p>
+        CELUCTUS is a student-driven design and printing initiative
+        focused on transforming ideas into creative and meaningful
+        visual designs.
+    </p>
+    <p>
+        From digital designs to quality printing, we aim to provide
+        simple, creative and reliable solutions for individuals,
+        businesses, events and organizations.
+    </p>
+</section>
 
-    </section>
-
-
-    <!-- ================= SERVICES ================= -->
-
-    <section id="services" class="section services">
-
+<section id="services" class="section services">
+    <div class="section-heading reveal">
+        <p class="eyebrow">WHAT WE CREATE</p>
         <h2>Our Services</h2>
-
         <p class="section-description">
             Creative design and printing services for your needs.
         </p>
+    </div>
 
+    <div class="service-container">
 
-        <div class="service-container">
-
-
-            <!-- 1 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-one"><span>✦</span><small>CREATIVE STUDIO</small></div>
+            <div class="service-content">
                 <h3>Digital Posters</h3>
-
-                <p>
-                    Creative digital posters for promotions,
-                    announcements and events.
-                </p>
-
+                <p>Creative digital posters for promotions, announcements and events.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 2 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-two"><span>◈</span><small>EVENT COLLECTION</small></div>
+            <div class="service-content">
                 <h3>Event Posters</h3>
-
-                <p>
-                    Attractive posters designed for college,
-                    organizational and public events.
-                </p>
-
+                <p>Attractive posters designed for college, organizational and public events.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 3 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-three"><span>◎</span><small>SOCIAL CREATIVE</small></div>
+            <div class="service-content">
                 <h3>Social Media Designs</h3>
-
-                <p>
-                    Engaging designs for Instagram, WhatsApp
-                    and other social media platforms.
-                </p>
-
+                <p>Engaging designs for Instagram, WhatsApp and other social media platforms.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 4 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-four"><span>▤</span><small>PRINT STUDIO</small></div>
+            <div class="service-content">
                 <h3>Flex & Banner Printing</h3>
-
-                <p>
-                    Quality flex and banner printing for
-                    events, businesses and promotions.
-                </p>
-
+                <p>Quality flex and banner printing for events, businesses and promotions.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 5 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-five"><span>▣</span><small>IDENTITY DESIGN</small></div>
+            <div class="service-content">
                 <h3>ID Cards</h3>
-
-                <p>
-                    Professional ID card designs and printing
-                    for institutions and organizations.
-                </p>
-
+                <p>Professional ID card designs and printing for institutions and organizations.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 6 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-six"><span>✧</span><small>ACHIEVEMENT SERIES</small></div>
+            <div class="service-content">
                 <h3>Certificates</h3>
-
-                <p>
-                    Elegant certificate designs for events,
-                    competitions and organizations.
-                </p>
-
+                <p>Elegant certificate designs for events, competitions and organizations.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 7 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-seven"><span>♡</span><small>SPECIAL MOMENTS</small></div>
+            <div class="service-content">
                 <h3>Invitations</h3>
-
-                <p>
-                    Beautiful invitation designs for
-                    different occasions and events.
-                </p>
-
+                <p>Beautiful invitation designs for different occasions and events.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 8 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-eight"><span>◷</span><small>COMING SOON</small></div>
+            <div class="service-content">
                 <h3>Save the Date Designs</h3>
-
-                <p class="not-available">
-                    CURRENTLY NOT AVAILABLE
-                </p>
-
-                <p>
-                    Elegant save-the-date designs for
-                    special occasions.
-                </p>
-
+                <p class="not-available">CURRENTLY NOT AVAILABLE</p>
+                <p>Elegant save-the-date designs for special occasions.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 9 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-nine"><span>❀</span><small>CELEBRATION SERIES</small></div>
+            <div class="service-content">
                 <h3>Wedding & Event Designs</h3>
-
-                <p class="not-available">
-                    CURRENTLY NOT AVAILABLE
-                </p>
-
-                <p>
-                    Creative designs for weddings,
-                    celebrations and events.
-                </p>
-
+                <p class="not-available">CURRENTLY NOT AVAILABLE</p>
+                <p>Creative designs for weddings, celebrations and events.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 10 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-ten"><span>▥</span><small>FOOD & BRANDING</small></div>
+            <div class="service-content">
                 <h3>Restaurant Menu Designs</h3>
-
-                <p>
-                    Clean and attractive menu designs
-                    for restaurants and food businesses.
-                </p>
-
+                <p>Clean and attractive menu designs for restaurants and food businesses.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 11 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-eleven"><span>➤</span><small>PROMOTION STUDIO</small></div>
+            <div class="service-content">
                 <h3>Flyers</h3>
-
-                <p>
-                    Promotional flyers designed to
-                    communicate your message clearly.
-                </p>
-
+                <p>Promotional flyers designed to communicate your message clearly.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 12 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-twelve"><span>▱</span><small>BUSINESS IDENTITY</small></div>
+            <div class="service-content">
                 <h3>Business Cards</h3>
-
-                <p>
-                    Professional business card designs
-                    for individuals and businesses.
-                </p>
-
+                <p>Professional business card designs for individuals and businesses.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 13 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-thirteen"><span>✿</span><small>PRODUCT DETAILS</small></div>
+            <div class="service-content">
                 <h3>Stickers & Labels</h3>
-
-                <p>
-                    Creative sticker and label designs
-                    for products and personal use.
-                </p>
-
+                <p>Creative sticker and label designs for products and personal use.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 14 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-fourteen"><span>◇</span><small>EVENT ACCESS</small></div>
+            <div class="service-content">
                 <h3>Event Tickets</h3>
-
-                <p>
-                    Custom ticket designs for events,
-                    programs and competitions.
-                </p>
-
+                <p>Custom ticket designs for events, programs and competitions.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
-
-            <!-- 15 -->
-
-            <div class="service-card">
-
+        <article class="service-card">
+            <div class="service-visual visual-fifteen"><span>✧</span><small>HAPPY MOMENTS</small></div>
+            <div class="service-content">
                 <h3>Birthday & Celebration Designs</h3>
-
-                <p>
-                    Creative designs for birthdays,
-                    celebrations and special moments.
-                </p>
-
+                <p>Creative designs for birthdays, celebrations and special moments.</p>
+                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
             </div>
+        </article>
 
+    </div>
+</section>
 
-        </div>
-
-    </section>
-
-
-    <!-- ================= OUR WORK ================= -->
-
-    <section id="work" class="section work-section">
-
+<section id="work" class="section work-section">
+    <div class="section-heading reveal">
+        <p class="eyebrow">SELECTED PROJECTS</p>
         <h2>Our Work</h2>
-
         <p class="section-description">
             A glimpse of our creative designs and printing work.
         </p>
+    </div>
 
+    <div class="slideshow">
+        <div class="slide"><img src="images/work1.jpg" alt="CELUCTUS Work 1"></div>
+        <div class="slide"><img src="images/work2.jpg" alt="CELUCTUS Work 2"></div>
+        <div class="slide"><img src="images/work3.jpg" alt="CELUCTUS Work 3"></div>
+        <div class="slide"><img src="images/work4.jpg" alt="CELUCTUS Work 4"></div>
+        <div class="slide"><img src="images/work5.jpg" alt="CELUCTUS Work 5"></div>
 
-        <div class="slideshow">
+        <button class="slide-button prev" aria-label="Previous image">❮</button>
+        <button class="slide-button next" aria-label="Next image">❯</button>
+    </div>
 
+    <div class="dots">
+        <button class="dot" aria-label="Go to image 1"></button>
+        <button class="dot" aria-label="Go to image 2"></button>
+        <button class="dot" aria-label="Go to image 3"></button>
+        <button class="dot" aria-label="Go to image 4"></button>
+        <button class="dot" aria-label="Go to image 5"></button>
+    </div>
+</section>
 
-            <!-- IMAGE 1 -->
+<section id="contact" class="section contact">
+    <div class="contact-glow"></div>
+    <div class="contact-content reveal">
+        <p class="eyebrow">LET'S CREATE SOMETHING</p>
+        <h2>Have an idea?</h2>
+        <p>Have a design or printing requirement?</p>
+        <p>We would love to hear from you. Reach out to CELUCTUS through email or Instagram.</p>
 
-            <div class="slide">
-
-                <img
-                    src="images/work1.jpg"
-                    alt="CELUCTUS Work 1"
-                >
-
-            </div>
-
-
-            <!-- IMAGE 2 -->
-
-            <div class="slide">
-
-                <img
-                    src="images/work2.jpg"
-                    alt="CELUCTUS Work 2"
-                >
-
-            </div>
-
-
-            <!-- IMAGE 3 -->
-
-            <div class="slide">
-
-                <img
-                    src="images/work3.jpg"
-                    alt="CELUCTUS Work 3"
-                >
-
-            </div>
-
-
-            <!-- IMAGE 4 -->
-
-            <div class="slide">
-
-                <img
-                    src="images/work4.jpg"
-                    alt="CELUCTUS Work 4"
-                >
-
-            </div>
-
-
-            <!-- IMAGE 5 -->
-
-            <div class="slide">
-
-                <img
-                    src="images/work5.jpg"
-                    alt="CELUCTUS Work 5"
-                >
-
-            </div>
-
-
-            <!-- PREVIOUS BUTTON -->
-
-            <button
-                class="slide-button prev"
-                onclick="changeSlide(-1)"
-                aria-label="Previous image">
-
-                &#10094;
-
-            </button>
-
-
-            <!-- NEXT BUTTON -->
-
-            <button
-                class="slide-button next"
-                onclick="changeSlide(1)"
-                aria-label="Next image">
-
-                &#10095;
-
-            </button>
-
-
-        </div>
-
-
-        <!-- DOTS -->
-
-        <div class="dots">
-
-            <span
-                class="dot"
-                onclick="currentSlide(1)">
-            </span>
-
-            <span
-                class="dot"
-                onclick="currentSlide(2)">
-            </span>
-
-            <span
-                class="dot"
-                onclick="currentSlide(3)">
-            </span>
-
-            <span
-                class="dot"
-                onclick="currentSlide(4)">
-            </span>
-
-            <span
-                class="dot"
-                onclick="currentSlide(5)">
-            </span>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= CONTACT ================= -->
-
-    <section id="contact" class="section contact">
-
-        <h2>Contact Us</h2>
-
-        <p>
-            Have a design or printing requirement?
+        <p class="contact-detail">
+            Email: <a href="mailto:celuctus@gmail.com">celuctus@gmail.com</a>
+        </p>
+        <p class="contact-detail">
+            Instagram:
+            <a href="https://www.instagram.com/celuctus/" target="_blank" rel="noopener noreferrer">@celuctus</a>
         </p>
 
-        <p>
-            Contact CELUCTUS through Instagram or Email.
-        </p>
-
-        <a href="#" class="button">
+        <a href="mailto:celuctus@gmail.com" class="button contact-button">
             Contact CELUCTUS
         </a>
-
-    </section>
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <h3>CELUCTUS</h3>
-
-        <p>
-            Where Creativity Begins
-        </p>
-
-        <p>
-            Design • Print • Create
-        </p>
-
-        <p>
-            © 2026 CELUCTUS. All Rights Reserved.
-        </p>
-
-    </footer>
-
-
-
-    <!-- ================= SLIDESHOW JAVASCRIPT ================= -->
-
-    <script>
-
-        let slideIndex = 1;
-
-        let autoSlide;
-
-
-        function showSlide(n) {
-
-            let slides = document.getElementsByClassName("slide");
-
-            let dots = document.getElementsByClassName("dot");
-
-
-            if (n > slides.length) {
-                slideIndex = 1;
-            }
-
-            if (n < 1) {
-                slideIndex = slides.length;
-            }
-
-
-            for (let i = 0; i < slides.length; i++) {
-
-                slides[i].style.display = "none";
-
-            }
-
-
-            for (let i = 0; i < dots.length; i++) {
-
-                dots[i].classList.remove("active");
-
-            }
-
-
-            slides[slideIndex - 1].style.display = "block";
-
-            dots[slideIndex - 1].classList.add("active");
-
-        }
-
-
-        function changeSlide(n) {
-
-            slideIndex = slideIndex + n;
-
-            showSlide(slideIndex);
-
-            resetAutoSlide();
-
-        }
-
-
-        function currentSlide(n) {
-
-            slideIndex = n;
-
-            showSlide(slideIndex);
-
-            resetAutoSlide();
-
-        }
-
-
-        function startAutoSlide() {
-
-            autoSlide = setInterval(function () {
-
-                slideIndex++;
-
-                showSlide(slideIndex);
-
-            }, 4000);
-
-        }
-
-
-        function resetAutoSlide() {
-
-            clearInterval(autoSlide);
-
-            startAutoSlide();
-
-        }
-
-
-        // Show first image
-
-        showSlide(slideIndex);
-
-
-        // Automatically change image every 4 seconds
-
-        startAutoSlide();
-
-    </script>
-
+    </div>
+</section>
+
+<footer>
+    <h3>CELUCTUS</h3>
+    <p>Where Creativity Begins</p>
+    <p>Design • Print • Create</p>
+    <p>
+        <a href="mailto:celuctus@gmail.com">celuctus@gmail.com</a> ·
+        <a href="https://www.instagram.com/celuctus/" target="_blank" rel="noopener noreferrer">Instagram: @celuctus</a>
+    </p>
+    <p>© 2026 CELUCTUS. All Rights Reserved.</p>
+</footer>
 
 </body>
-
 </html>
