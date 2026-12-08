@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELUCTUS | Founder Billing</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --purple: #4b2e83;
+  --dark: #21143b;
+  --light: #f5f2fa;
+  --white: #ffffff;
+  --muted: #82798f;
+  --border: #e8e1f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 15%, #8d70bd55, transparent 35%),
+    radial-gradient(circle at 85% 85%, #6842a355, transparent 35%),
+    #21143b;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 42px 35px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 25px 80px #0004;
+}
+
+.brand {
+  color: var(--purple);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.login-subtitle {
+  text-align: center;
+  margin: 10px 0 30px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--purple);
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--purple);
+  color: white;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--dark);
+}
+
+.message {
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+  color: #c0392b;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--dark);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.topbar h2 {
+  letter-spacing: 2px;
+}
+
+.topbar small {
+  color: #c9bbdf;
+}
+
+.logout {
+  background: transparent;
+  border: 1px solid #ffffff66;
+  padding: 9px 17px;
+  border-radius: 7px;
+  color: white;
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 13px;
+}
+
+.stat-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  color: var(--purple);
+  font-size: 26px;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid .field {
+  margin: 0;
+}
+
+.items-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 14px;
+  gap: 10px;
+}
+
+.items-header h3 {
+  font-size: 15px;
+}
+
+.add-btn {
+  border: 1px solid var(--purple);
+  background: white;
+  color: var(--purple);
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1.3fr 1.3fr auto;
+  gap: 9px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.item-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.item-amount {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.remove-btn {
+  border: 0;
+  background: #fff0f0;
+  color: #c0392b;
+  padding: 9px 11px;
+  border-radius: 7px;
+}
+
+.total-area {
+  margin-top: 22px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.total-area span {
+  color: var(--purple);
+  font-size: 24px;
+  margin-left: 10px;
+}
+
+.save-btn {
+  width: auto;
+  margin-top: 22px;
+  padding: 13px 25px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.action-btn {
+  border: 0;
+  color: var(--purple);
+  background: #f1ebfa;
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PRINT */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  #loginScreen,
+  .topbar,
+  .welcome,
+  .stats,
+  #invoiceForm,
+  #historyPanel,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  #printArea {
+    display: block !important;
+  }
+}
+
+#printArea {
+  display: none;
+}
+
+.print-sheet {
+  padding: 30px;
+  color: #222;
+}
+
+.print-sheet h1 {
+  color: var(--purple);
+  letter-spacing: 3px;
+}
+
+.print-sheet table {
+  margin-top: 25px;
+}
+
+.print-total {
+  text-align: right;
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+@media(max-width:700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item-row {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item-row input:first-child {
+    grid-column: span 2;
+  }
+
+  .item-amount {
+    text-align: left;
+  }
+
+  .login-card {
+    padding: 32px 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="brand">CELUCTUS</div>
+    <p class="login-subtitle">PRIVATE FOUNDER PORTAL</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Founder</label>
+        <select id="founder" required>
+          <option value="arun@celuctus.internal">ARUN SUNDAR</option>
+          <option value="devi@celuctus.internal">DEVI PRIYA A</option>
+          <option value="bhagya@celuctus.internal">BHAGYALEKSHMI S G</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Shared Password</label>
+        <input type="password" id="password"
+               placeholder="Enter password" required>
+      </div>
+
+      <button class="primary-btn" type="submit" id="loginBtn">
+        Sign In
+      </button>
+
+      <p class="message" id="loginMessage"></p>
+    </form>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+  <header class="topbar">
+    <div>
+      <h2>CELUCTUS</h2>
+      <small>FOUNDER FINANCE PORTAL</small>
+    </div>
+
+    <div>
+      <span id="founderName"></span>
+      <button class="logout no-print" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="welcome">
+      <h1>Founder Dashboard</h1>
+      <p>Manage invoices and monitor your billing records.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <p>Total Invoices</p>
+        <h2 id="invoiceCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Billed</p>
+        <h2 id="totalIncome">₹0.00</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Logged In As</p>
+        <h2 id="currentFounder" style="font-size:19px">Founder</h2>
+      </div>
+    </div>
+
+    <!-- CREATE INVOICE -->
+
+    <section class="panel no-print" id="invoiceForm">
+      <h2>Create New Invoice</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Invoice To / Customer Name</label>
+          <input type="text" id="customer" placeholder="Customer name" required>
+        </div>
+
+        <div class="field">
+          <label>Invoice Date</label>
+          <input type="date" id="invoiceDate" required>
+        </div>
+      </div>
+
+      <div class="items-header">
+        <h3>Invoice Items</h3>
+        <button type="button" class="add-btn" id="addItem">
+          + Add Item
+        </button>
+      </div>
+
+      <div id="itemsContainer"></div>
+
+      <div class="total-area">
+        Total: <span id="grandTotal">₹0.00</span>
+      </div>
+
+      <button class="primary-btn save-btn" id="saveInvoice">
+        Save Invoice
+      </button>
+
+      <p class="message" id="saveMessage"></p>
+    </section>
+
+    <!-- INVOICE HISTORY -->
+
+    <section class="panel no-print" id="historyPanel">
+      <h2>Previous Invoices</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Created By</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceHistory">
+            <tr><td colspan="6" class="empty">Loading invoices...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRINT AREA -->
+
+    <section id="printArea"></section>
+
+  </main>
+
+  <footer>CELUCTUS © 2026 | Founder Portal</footer>
+</section>
+
+<script>
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL = "https://szabcjubnplalgbwqiso.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_5EkBLSzaMICIbBwsABal6A_x3Yzhzqf";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ========================================
+// FOUNDER DETAILS
+// ========================================
+
+const founders = {
+  "arun@celuctus.internal": {
+    name: "ARUN SUNDAR",
+    id: "03eadcd0-f2da-42e7-8b7b-5f49168877a6"
+  },
+
+  "devi@celuctus.internal": {
+    name: "DEVI PRIYA A",
+    id: "21931892-e73e-4225-9ab7-757bfd4d01fd"
+  },
+
+  "bhagya@celuctus.internal": {
+    name: "BHAGYALEKSHMI S G",
+    id: "742c4d68-ba54-4e3e-863c-7a517d4dcd3e"
+  }
+};
+
+let currentUser = null;
+let invoices = [];
+
+// ========================================
+// LOGIN
+// ========================================
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("founder").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginBtn");
+
+  message.textContent = "";
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    if (!founders[currentUser.email]) {
+      await db.auth.signOut();
+      throw new Error("This account is not an authorized founder.");
+    }
+
+    showDashboard();
+
+  } catch(error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+});
+
+// ========================================
+// DASHBOARD DISPLAY
+// ========================================
+
+function showDashboard() {
+  const founder = founders[currentUser.email];
+
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("founderName").textContent = founder.name;
+  document.getElementById("currentFounder").textContent = founder.name;
+
+  document.getElementById("invoiceDate").value =
+    new Date().toISOString().split("T")[0];
+
+  addItemRow();
+  loadInvoices();
+}
+
+// ========================================
+// LOGOUT
+// ========================================
+
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+  await db.auth.signOut();
+  location.reload();
+});
+
+// ========================================
+// ADD INVOICE ITEM
+// ========================================
+
+function addItemRow() {
+  const container = document.getElementById("itemsContainer");
+
+  const row = document.createElement("div");
+  row.className = "item-row";
+
+  row.innerHTML = `
+    <input type="text" class="item-name" placeholder="Item description">
+    <input type="number" class="item-qty" placeholder="Qty" min="0" step="any" value="1">
+    <input type="number" class="item-rate" placeholder="Rate (₹)" min="0" step="any" value="0">
+    <div class="item-amount">₹0.00</div>
+    <button type="button" class="remove-btn">×</button>
+  `;
+
+  container.appendChild(row);
+
+  row.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", calculateTotal);
+  });
+
+  row.querySelector(".remove-btn").addEventListener("click", function() {
+    if (container.children.length > 1) {
+      row.remove();
+      calculateTotal();
+    }
+  });
+
+  calculateTotal();
+}
+
+document.getElementById("addItem").addEventListener("click", addItemRow);
+
+// ========================================
+// CALCULATE TOTAL
+// ========================================
+
+function getItems() {
+  const rows = document.querySelectorAll(".item-row");
+  const items = [];
+
+  rows.forEach(row => {
+    const description = row.querySelector(".item-name").value.trim();
+    const qty = Number(row.querySelector(".item-qty").value);
+    const rate = Number(row.querySelector(".item-rate").value);
+
+    items.push({
+      description,
+      qty,
+      rate,
+      amount: qty * rate
+    });
+  });
+
+  return items;
+}
+
+function calculateTotal() {
+  const items = getItems();
+
+  let total = 0;
+
+  document.querySelectorAll(".item-row").forEach((row, index) => {
+    const amount = items[index].amount;
+    total += amount;
+
+    row.querySelector(".item-amount").textContent =
+      formatMoney(amount);
+  });
+
+  document.getElementById("grandTotal").textContent =
+    formatMoney(total);
+
+  return total;
+}
+
+function formatMoney(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR"
+  }).format(amount);
+}
+
+// ========================================
+// SAVE INVOICE
+// ========================================
+
+document.getElementById("saveInvoice").addEventListener("click", async function() {
+  const message = document.getElementById("saveMessage");
+  const button = document.getElementById("saveInvoice");
+
+  const customer = document.getElementById("customer").value.trim();
+  const date = document.getElementById("invoiceDate").value;
+  const items = getItems();
+  const total = calculateTotal();
+
+  if (!customer || !date) {
+    message.textContent = "Enter customer name and invoice date.";
+    return;
+  }
+
+  if (items.some(item =>
+    !item.description ||
+    !Number.isFinite(item.qty) ||
+    !Number.isFinite(item.rate) ||
+    item.qty <= 0 ||
+    item.rate < 0
+  )) {
+    message.textContent = "Check every item description, quantity and rate.";
+    return;
+  }
+
+  if (!items.length || total <= 0 || !Number.isFinite(total)) {
+    message.textContent = "Invoice total must be greater than zero.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const { data, error } = await db
+      .from("invoices")
+      .insert([{
+        invoice_to: customer,
+        invoice_date: date,
+        items: items,
+        total: total,
+        created_by: currentUser.id
+      }])
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    message.style.color = "green";
+    message.textContent = "Invoice saved successfully!";
+
+    document.getElementById("customer").value = "";
+    document.getElementById("itemsContainer").innerHTML = "";
+
+    addItemRow();
+
+    await loadInvoices();
+
+    printInvoice(data);
+
+  } catch(error) {
+    message.style.color = "#c0392b";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Invoice";
+  }
+});
+
+// ========================================
+// LOAD INVOICE HISTORY
+// ========================================
+
+async function loadInvoices() {
+  const tbody = document.getElementById("invoiceHistory");
+
+  tbody.innerHTML =
+    '<tr><td colspan="6" class="empty">Loading...</td></tr>';
+
+  try {
+    const { data, error } = await db
+      .from("invoices")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    invoices = data || [];
+
+    document.getElementById("invoiceCount").textContent =
+      invoices.length;
+
+    const totalIncome = invoices.reduce(
+      (sum, invoice) => sum + Number(invoice.total || 0), 0
+    );
+
+    document.getElementById("totalIncome").textContent =
+      formatMoney(totalIncome);
+
+    if (!invoices.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="6" class="empty">No invoices yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = "";
+
+    invoices.forEach(invoice => {
+      const creator = Object.values(founders).find(
+        founder => founder.id === invoice.created_by
+      );
+
+      const tr = document.createElement("tr");
+
+      const values = [
+        "#" + invoice.id,
+        invoice.invoice_to,
+        invoice.invoice_date,
+        formatMoney(Number(invoice.total)),
+        creator ? creator.name : "Founder"
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      const actionCell = document.createElement("td");
+      const viewButton = document.createElement("button");
+
+      viewButton.className = "action-btn";
+      viewButton.textContent = "View / Print";
+
+      viewButton.addEventListener("click", () => {
+        printInvoice(invoice);
+      });
+
+      actionCell.appendChild(viewButton);
+      tr.appendChild(actionCell);
+
+      tbody.appendChild(tr);
+    });
+
+  } catch(error) {
+    tbody.innerHTML =
+      '<tr><td colspan="6" class="empty">Error: ' +
+      escapeHTML(error.message) + '</td></tr>';
+  }
+}
+
+// ========================================
+// PRINT INVOICE
+// ========================================
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function printInvoice(invoice) {
+  const creator = Object.values(founders).find(
+    founder => founder.id === invoice.created_by
+  );
+
+  const items = Array.isArray(invoice.items) ? invoice.items : [];
+
+  const rows = items.map(item => `
+    <tr>
+      <td>${escapeHTML(item.description)}</td>
+      <td>${escapeHTML(item.qty)}</td>
+      <td>${formatMoney(Number(item.rate))}</td>
+      <td>${formatMoney(Number(item.amount))}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("printArea").innerHTML = `
+    <div class="print-sheet">
+      <h1>CELUCTUS</h1>
+      <p>INVOICE</p>
+      <hr style="margin:20px 0">
+
+      <p><strong>Invoice No:</strong> #${escapeHTML(invoice.id)}</p>
+      <p><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</p>
+      <p><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</p>
+      <p><strong>Created By:</strong> ${escapeHTML(creator ? creator.name : "Founder")}</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Rate</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <div class="print-total">
+        Total: ${formatMoney(Number(invoice.total))}
+      </div>
+
+      <hr style="margin:35px 0">
+      <p>Thank you for choosing CELUCTUS.</p>
+    </div>
+  `;
+
+  window.print();
+}
+
+// ========================================
+// RESTORE EXISTING SESSION
+// ========================================
+
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (data.session) {
+    currentUser = data.session.user;
+
+    if (founders[currentUser.email]) {
+      showDashboard();
+    } else {
+      await db.auth.signOut();
+    }
+  }
+}
+
+checkSession();
+
+</script>
+</body>
+</html>
