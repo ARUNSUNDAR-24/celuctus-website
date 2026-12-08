@@ -2,273 +2,671 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090911">
-    <title>CELUCTUS | Design & Print</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELUCTUS | Founder Billing</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#100b18;
+  color:#fff;
+  min-height:100vh;
+  padding:25px;
+}
+
+.container{max-width:1050px;margin:auto}
+
+header{text-align:center;padding:25px 10px 35px}
+
+.logo{
+  color:#c8a5ff;
+  font-size:32px;
+  letter-spacing:5px;
+  font-weight:bold;
+}
+
+.tagline{color:#a99bb8;margin-top:9px;font-size:13px}
+
+.panel{
+  background:#1d1528;
+  border:1px solid #49365f;
+  border-radius:16px;
+  padding:28px;
+  margin-bottom:22px;
+  box-shadow:0 12px 40px #0005;
+}
+
+h2{color:#d4b6ff;margin-bottom:20px}
+
+label{display:block;margin:15px 0 8px;color:#cbb9df}
+
+input,select{
+  width:100%;
+  padding:13px;
+  background:#100b18;
+  border:1px solid #57436d;
+  border-radius:8px;
+  color:white;
+  outline:none;
+}
+
+button{
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  background:#8655bd;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+button:hover{background:#a475d8}
+button.secondary{background:#49365f}
+button.danger{background:#8b394c}
+
+.primary{width:100%}
+
+.hidden{display:none!important}
+
+.message{margin-top:15px;color:#ffb6b6;font-size:14px}
+.muted{color:#ad9dbd;font-size:13px}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.topbar button{margin:0}
+
+table{width:100%;border-collapse:collapse;margin-top:15px}
+
+th,td{
+  padding:12px 8px;
+  border-bottom:1px solid #49365f;
+  text-align:left;
+  font-size:14px;
+}
+
+th{color:#c8a5ff}
+
+.item-row{
+  display:grid;
+  grid-template-columns:1fr 150px 45px;
+  gap:10px;
+  margin:12px 0;
+}
+
+.item-row button{margin:0;padding:8px}
+
+.total{
+  text-align:right;
+  font-size:23px;
+  color:#d4b6ff;
+  margin-top:20px;
+}
+
+.invoice-preview{
+  background:white;
+  color:#222;
+  padding:35px;
+  border-radius:8px;
+  margin-top:25px;
+}
+
+.invoice-preview h2{color:#65418b;text-align:center}
+.invoice-preview p{margin:8px 0}
+.invoice-preview table th,
+.invoice-preview table td{
+  color:#222;
+  border-bottom:1px solid #ddd;
+}
+
+.invoice-preview th{background:#f0e8f8}
+
+.invoice-preview .total{color:#65418b}
+
+@media(max-width:600px){
+  body{padding:12px}
+  .panel{padding:18px}
+  .item-row{grid-template-columns:1fr 90px 38px}
+  .invoice-preview{padding:15px}
+}
+
+@media print{
+  body{background:white;padding:0;color:#222}
+  header,.no-print,#loginPanel,#dashboardPanel{display:none!important}
+  #printArea{display:block!important}
+  .invoice-preview{margin:0;border:0;padding:20px}
+}
+</style>
 </head>
+
 <body>
+<div class="container">
 
-<nav>
-    <a href="#home" class="brand">
-        <img src="logo.png" alt="CELUCTUS Logo">
-    </a>
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Our Work</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
+<header>
+  <div class="logo">CELUCTUS</div>
+  <div class="tagline">Where Creativity Begins</div>
+  <div class="muted">PRIVATE FOUNDER BILLING</div>
+</header>
 
-<section id="home" class="home">
-    <div class="hero-glow hero-glow-one"></div>
-    <div class="hero-glow hero-glow-two"></div>
-    <div class="home-content reveal">
-        <p class="small-title">DESIGN • PRINT • CREATE</p>
-        <h1>Where Creativity Begins</h1>
-        <p class="home-description">
-            We turn ideas into creative designs and quality prints
-            for events, businesses and everyday moments.
-        </p>
-        <div class="home-buttons">
-            <a href="#services" class="button">Explore Services</a>
-            <a href="#contact" class="button secondary-button">Contact Us</a>
-        </div>
-    </div>
-    <div class="hero-orbit"></div>
+<!-- LOGIN -->
+<section class="panel" id="loginPanel">
+  <h2>Founder Login</h2>
+  <p class="muted">Authorised CELUCTUS founders only.</p>
+
+  <label>Founder Name</label>
+  <select id="founderName">
+    <option value="">Select your name</option>
+    <option value="arun">ARUN SUNDAR</option>
+    <option value="devi">DEVI PRIYA A</option>
+    <option value="bhagya">BHAGYALEKSHMI S G</option>
+  </select>
+
+  <label>Shared Password</label>
+  <input type="password" id="password"
+         placeholder="Enter founder password">
+
+  <button class="primary" id="loginBtn" onclick="login()">
+    LOGIN
+  </button>
+
+  <div class="message" id="loginMessage"></div>
 </section>
 
-<section id="about" class="section about reveal">
-    <p class="eyebrow">WHO WE ARE</p>
-    <h2>About CELUCTUS</h2>
-    <p>
-        CELUCTUS is a student-driven design and printing initiative
-        focused on transforming ideas into creative and meaningful
-        visual designs.
-    </p>
-    <p>
-        From digital designs to quality printing, we aim to provide
-        simple, creative and reliable solutions for individuals,
-        businesses, events and organizations.
-    </p>
+<!-- DASHBOARD -->
+<section id="dashboardPanel" class="hidden">
+
+  <div class="topbar">
+    <div>
+      <h2>Billing Dashboard</h2>
+      <p class="muted" id="welcomeText"></p>
+    </div>
+    <button class="danger" onclick="logout()">LOGOUT</button>
+  </div>
+
+  <section class="panel">
+    <h2>Create New Invoice</h2>
+
+    <label>Invoice To</label>
+    <input id="customer" placeholder="Customer name">
+
+    <label>Invoice Date</label>
+    <input type="date" id="invoiceDate">
+
+    <label>Services / Items</label>
+    <div id="items"></div>
+
+    <button class="secondary" onclick="addItem()">
+      + Add Item
+    </button>
+
+    <div class="total">
+      Total: ₹<span id="total">0.00</span>
+    </div>
+
+    <button class="primary" id="saveBtn" onclick="saveInvoice()">
+      SAVE INVOICE
+    </button>
+
+    <div class="message" id="saveMessage"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Previous Invoices</h2>
+    <div id="invoiceHistory" class="muted">
+      Loading invoices...
+    </div>
+  </section>
+
+  <div id="invoiceResult" class="hidden panel">
+    <div class="topbar no-print">
+      <h2>Invoice Preview</h2>
+      <button onclick="printInvoice()">DOWNLOAD / PRINT PDF</button>
+    </div>
+    <div id="printArea"></div>
+  </div>
+
 </section>
 
-<section id="services" class="section services">
-    <div class="section-heading reveal">
-        <p class="eyebrow">WHAT WE CREATE</p>
-        <h2>Our Services</h2>
-        <p class="section-description">
-            Creative design and printing services for your needs.
-        </p>
+</div>
+
+<script>
+/* SUPABASE CONNECTION */
+
+const SUPABASE_URL = "https://szabcjubnplalgbwqiso.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_5EkBLSzaMICIbBwsABal6A_x3Yzhzqf";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* AUTHORISED FOUNDERS */
+
+const founders = {
+  arun:{
+    name:"ARUN SUNDAR",
+    email:"arun@celuctus.internal",
+    id:"03eadcd0-f2da-42e7-8b7b-5f49168877a6"
+  },
+  devi:{
+    name:"DEVI PRIYA A",
+    email:"devi@celuctus.internal",
+    id:"21931892-e73e-4225-9ab7-757bfd4d01fd"
+  },
+  bhagya:{
+    name:"BHAGYALEKSHMI S G",
+    email:"bhagya@celuctus.internal",
+    id:"742c4d68-ba54-4e3e-863c-7a517d4dcd3e"
+  }
+};
+
+let currentUser = null;
+
+/* LOGIN */
+
+async function login(){
+
+  const selected = document.getElementById("founderName").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "";
+
+  if(!selected || !password){
+    message.textContent = "Select your name and enter password.";
+    return;
+  }
+
+  const founder = founders[selected];
+
+  document.getElementById("loginBtn").disabled = true;
+  message.textContent = "Checking login...";
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email:founder.email,
+      password:password
+    });
+
+    if(error) throw error;
+
+    if(!data.user || data.user.id !== founder.id){
+      await db.auth.signOut();
+      throw new Error("This account is not authorised.");
+    }
+
+    currentUser = data.user;
+    document.getElementById("password").value = "";
+
+    openDashboard(founder.name);
+
+  }catch(error){
+    message.textContent = error.message;
+  }finally{
+    document.getElementById("loginBtn").disabled = false;
+  }
+}
+
+/* DASHBOARD */
+
+function openDashboard(name){
+
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboardPanel").classList.remove("hidden");
+
+  document.getElementById("welcomeText").textContent =
+    "Welcome, " + name;
+
+  document.getElementById("invoiceDate").value =
+    new Date().toISOString().slice(0,10);
+
+  document.getElementById("items").innerHTML = "";
+  addItem();
+  loadInvoices();
+}
+
+/* LOGOUT */
+
+async function logout(){
+  await db.auth.signOut();
+  currentUser = null;
+
+  document.getElementById("dashboardPanel").classList.add("hidden");
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("invoiceResult").classList.add("hidden");
+  document.getElementById("loginMessage").textContent = "";
+  document.getElementById("password").value = "";
+}
+
+/* ITEM ROWS */
+
+function addItem(description="",amount=""){
+
+  const row = document.createElement("div");
+  row.className = "item-row";
+
+  const desc = document.createElement("input");
+  desc.placeholder = "Service description";
+  desc.value = description;
+
+  const price = document.createElement("input");
+  price.type = "number";
+  price.min = "0";
+  price.step = "0.01";
+  price.placeholder = "Amount ₹";
+  price.value = amount;
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "danger";
+  remove.textContent = "×";
+
+  desc.addEventListener("input",calculateTotal);
+  price.addEventListener("input",calculateTotal);
+  remove.addEventListener("click",()=>{
+    row.remove();
+    calculateTotal();
+  });
+
+  row.append(desc,price,remove);
+  document.getElementById("items").appendChild(row);
+
+  calculateTotal();
+}
+
+/* TOTAL CALCULATION */
+
+function getItems(){
+
+  return [...document.querySelectorAll(".item-row")]
+    .map(row=>({
+      description:row.children[0].value.trim(),
+      amount:Number(row.children[1].value)
+    }))
+    .filter(item=>item.description && Number.isFinite(item.amount)
+                  && item.amount >= 0);
+}
+
+function calculateTotal(){
+
+  const total = getItems()
+    .reduce((sum,item)=>sum+item.amount,0);
+
+  document.getElementById("total").textContent =
+    total.toFixed(2);
+
+  return total;
+}
+
+/* SAVE INVOICE */
+
+async function saveInvoice(){
+
+  const message = document.getElementById("saveMessage");
+  const customer = document.getElementById("customer").value.trim();
+  const date = document.getElementById("invoiceDate").value;
+  const items = getItems();
+  const total = calculateTotal();
+
+  message.textContent = "";
+
+  if(!currentUser){
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  if(!customer || !date || items.length===0){
+    message.textContent =
+      "Enter customer, date and at least one valid item.";
+    return;
+  }
+
+  if([...document.querySelectorAll(".item-row")].some(row=>
+    !row.children[0].value.trim() ||
+    row.children[1].value==="" ||
+    !Number.isFinite(Number(row.children[1].value)) ||
+    Number(row.children[1].value)<0
+  )){
+    message.textContent = "Please complete or remove every item row.";
+    return;
+  }
+
+  const button = document.getElementById("saveBtn");
+  button.disabled = true;
+  message.textContent = "Saving invoice...";
+
+  try{
+
+    const {data,error} = await db
+      .from("invoices")
+      .insert({
+        invoice_to:customer,
+        invoice_date:date,
+        items:items,
+        total:total,
+        created_by:currentUser.id
+      })
+      .select()
+      .single();
+
+    if(error) throw error;
+
+    message.textContent = "Invoice saved successfully!";
+
+    showInvoice(data);
+    await loadInvoices();
+
+  }catch(error){
+    message.textContent = error.message;
+  }finally{
+    button.disabled = false;
+  }
+}
+
+/* INVOICE NUMBER */
+
+function invoiceNumber(id,date){
+
+  const year = date.slice(0,4);
+  return "CEL-" + year + "-" + String(id).padStart(5,"0");
+}
+
+/* ESCAPE HTML */
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* INVOICE PREVIEW */
+
+function showInvoice(invoice){
+
+  const number = invoiceNumber(
+    invoice.id,
+    invoice.invoice_date
+  );
+
+  const rows = invoice.items.map((item,index)=>`
+    <tr>
+      <td>${index+1}</td>
+      <td>${escapeHTML(item.description)}</td>
+      <td>₹${Number(item.amount).toFixed(2)}</td>
+    </tr>
+  `).join("");
+
+  const date = escapeHTML(invoice.invoice_date);
+
+  document.getElementById("printArea").innerHTML = `
+    <div class="invoice-preview">
+
+      <h2>CELUCTUS</h2>
+      <p style="text-align:center">Where Creativity Begins</p>
+      <p style="text-align:center">Design • Print • Create</p>
+      <p style="text-align:center">celuctus@gmail.com</p>
+
+      <hr style="margin:22px 0">
+
+      <h2>INVOICE</h2>
+
+      <p><strong>To:</strong> ${escapeHTML(invoice.invoice_to)}</p>
+      <p><strong>Date:</strong> ${date}</p>
+      <p><strong>Invoice No:</strong> ${number}</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Sl. No.</th>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <div class="total">
+        Total: ₹${Number(invoice.total).toFixed(2)}
+      </div>
+
+      <hr style="margin:25px 0">
+
+      <p style="text-align:center">
+        <strong>Thank you for choosing CELUCTUS!</strong>
+      </p>
+      <p style="text-align:center">
+        We appreciate your business.
+      </p>
+
     </div>
+  `;
 
-    <div class="service-container">
+  document.getElementById("invoiceResult").classList.remove("hidden");
+  document.getElementById("invoiceResult").scrollIntoView({
+    behavior:"smooth"
+  });
+}
 
-        <article class="service-card">
-            <div class="service-visual visual-one"><span>✦</span><small>CREATIVE STUDIO</small></div>
-            <div class="service-content">
-                <h3>Digital Posters</h3>
-                <p>Creative digital posters for promotions, announcements and events.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+/* PREVIOUS INVOICES */
 
-        <article class="service-card">
-            <div class="service-visual visual-two"><span>◈</span><small>EVENT COLLECTION</small></div>
-            <div class="service-content">
-                <h3>Event Posters</h3>
-                <p>Attractive posters designed for college, organizational and public events.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+async function loadInvoices(){
 
-        <article class="service-card">
-            <div class="service-visual visual-three"><span>◎</span><small>SOCIAL CREATIVE</small></div>
-            <div class="service-content">
-                <h3>Social Media Designs</h3>
-                <p>Engaging designs for Instagram, WhatsApp and other social media platforms.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  const history = document.getElementById("invoiceHistory");
+  history.textContent = "Loading invoices...";
 
-        <article class="service-card">
-            <div class="service-visual visual-four"><span>▤</span><small>PRINT STUDIO</small></div>
-            <div class="service-content">
-                <h3>Flex & Banner Printing</h3>
-                <p>Quality flex and banner printing for events, businesses and promotions.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  try{
 
-        <article class="service-card">
-            <div class="service-visual visual-five"><span>▣</span><small>IDENTITY DESIGN</small></div>
-            <div class="service-content">
-                <h3>ID Cards</h3>
-                <p>Professional ID card designs and printing for institutions and organizations.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+    const {data,error} = await db
+      .from("invoices")
+      .select("*")
+      .order("id",{ascending:false});
 
-        <article class="service-card">
-            <div class="service-visual visual-six"><span>✧</span><small>ACHIEVEMENT SERIES</small></div>
-            <div class="service-content">
-                <h3>Certificates</h3>
-                <p>Elegant certificate designs for events, competitions and organizations.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+    if(error) throw error;
 
-        <article class="service-card">
-            <div class="service-visual visual-seven"><span>♡</span><small>SPECIAL MOMENTS</small></div>
-            <div class="service-content">
-                <h3>Invitations</h3>
-                <p>Beautiful invitation designs for different occasions and events.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+    if(!data.length){
+      history.textContent = "No invoices created yet.";
+      return;
+    }
 
-        <article class="service-card">
-            <div class="service-visual visual-eight"><span>◷</span><small>COMING SOON</small></div>
-            <div class="service-content">
-                <h3>Save the Date Designs</h3>
-                <p class="not-available">CURRENTLY NOT AVAILABLE</p>
-                <p>Elegant save-the-date designs for special occasions.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+    history.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice No.</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(invoice=>`
+            <tr>
+              <td>${invoiceNumber(invoice.id,invoice.invoice_date)}</td>
+              <td>${escapeHTML(invoice.invoice_to)}</td>
+              <td>₹${Number(invoice.total).toFixed(2)}</td>
+              <td>
+                <button class="secondary"
+                  onclick="viewInvoice(${invoice.id})">
+                  VIEW
+                </button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
 
-        <article class="service-card">
-            <div class="service-visual visual-nine"><span>❀</span><small>CELEBRATION SERIES</small></div>
-            <div class="service-content">
-                <h3>Wedding & Event Designs</h3>
-                <p class="not-available">CURRENTLY NOT AVAILABLE</p>
-                <p>Creative designs for weddings, celebrations and events.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  }catch(error){
+    history.textContent = error.message;
+  }
+}
 
-        <article class="service-card">
-            <div class="service-visual visual-ten"><span>▥</span><small>FOOD & BRANDING</small></div>
-            <div class="service-content">
-                <h3>Restaurant Menu Designs</h3>
-                <p>Clean and attractive menu designs for restaurants and food businesses.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+/* VIEW OLD INVOICE */
 
-        <article class="service-card">
-            <div class="service-visual visual-eleven"><span>➤</span><small>PROMOTION STUDIO</small></div>
-            <div class="service-content">
-                <h3>Flyers</h3>
-                <p>Promotional flyers designed to communicate your message clearly.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+async function viewInvoice(id){
 
-        <article class="service-card">
-            <div class="service-visual visual-twelve"><span>▱</span><small>BUSINESS IDENTITY</small></div>
-            <div class="service-content">
-                <h3>Business Cards</h3>
-                <p>Professional business card designs for individuals and businesses.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  const {data,error} = await db
+    .from("invoices")
+    .select("*")
+    .eq("id",id)
+    .single();
 
-        <article class="service-card">
-            <div class="service-visual visual-thirteen"><span>✿</span><small>PRODUCT DETAILS</small></div>
-            <div class="service-content">
-                <h3>Stickers & Labels</h3>
-                <p>Creative sticker and label designs for products and personal use.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  if(error){
+    alert(error.message);
+    return;
+  }
 
-        <article class="service-card">
-            <div class="service-visual visual-fourteen"><span>◇</span><small>EVENT ACCESS</small></div>
-            <div class="service-content">
-                <h3>Event Tickets</h3>
-                <p>Custom ticket designs for events, programs and competitions.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+  showInvoice(data);
+}
 
-        <article class="service-card">
-            <div class="service-visual visual-fifteen"><span>✧</span><small>HAPPY MOMENTS</small></div>
-            <div class="service-content">
-                <h3>Birthday & Celebration Designs</h3>
-                <p>Creative designs for birthdays, celebrations and special moments.</p>
-                <a href="#contact" class="service-cta">Learn more <span>↗</span></a>
-            </div>
-        </article>
+/* PRINT / SAVE AS PDF */
 
-    </div>
-</section>
+function printInvoice(){
+  window.print();
+}
 
-<section id="work" class="section work-section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">SELECTED PROJECTS</p>
-        <h2>Our Work</h2>
-        <p class="section-description">
-            A glimpse of our creative designs and printing work.
-        </p>
-    </div>
+/* RESTORE EXISTING SESSION */
 
-    <div class="slideshow">
-        <div class="slide"><img src="images/work1.jpg" alt="CELUCTUS Work 1"></div>
-        <div class="slide"><img src="images/work2.jpg" alt="CELUCTUS Work 2"></div>
-        <div class="slide"><img src="images/work3.jpg" alt="CELUCTUS Work 3"></div>
-        <div class="slide"><img src="images/work4.jpg" alt="CELUCTUS Work 4"></div>
-        <div class="slide"><img src="images/work5.jpg" alt="CELUCTUS Work 5"></div>
+async function restoreSession(){
 
-        <button class="slide-button prev" aria-label="Previous image">❮</button>
-        <button class="slide-button next" aria-label="Next image">❯</button>
-    </div>
+  const {data} = await db.auth.getSession();
 
-    <div class="dots">
-        <button class="dot" aria-label="Go to image 1"></button>
-        <button class="dot" aria-label="Go to image 2"></button>
-        <button class="dot" aria-label="Go to image 3"></button>
-        <button class="dot" aria-label="Go to image 4"></button>
-        <button class="dot" aria-label="Go to image 5"></button>
-    </div>
-</section>
+  if(!data.session) return;
 
-<section id="contact" class="section contact">
-    <div class="contact-glow"></div>
-    <div class="contact-content reveal">
-        <p class="eyebrow">LET'S CREATE SOMETHING</p>
-        <h2>Have an idea?</h2>
-        <p>Have a design or printing requirement?</p>
-        <p>We would love to hear from you. Reach out to CELUCTUS through email or Instagram.</p>
+  const user = data.session.user;
+  const founder = Object.values(founders)
+    .find(item=>item.id===user.id);
 
-        <p class="contact-detail">
-            Email: <a href="mailto:celuctus@gmail.com">celuctus@gmail.com</a>
-        </p>
-        <p class="contact-detail">
-            Instagram:
-            <a href="https://www.instagram.com/celuctus/" target="_blank" rel="noopener noreferrer">@celuctus</a>
-        </p>
+  if(!founder){
+    await db.auth.signOut();
+    return;
+  }
 
-        <a href="mailto:celuctus@gmail.com" class="button contact-button">
-            Contact CELUCTUS
-        </a>
-    </div>
-</section>
+  currentUser = user;
+  openDashboard(founder.name);
+}
 
-<footer>
-    <h3>CELUCTUS</h3>
-    <p>Where Creativity Begins</p>
-    <p>Design • Print • Create</p>
-    <p>
-        <a href="mailto:celuctus@gmail.com">celuctus@gmail.com</a> ·
-        <a href="https://www.instagram.com/celuctus/" target="_blank" rel="noopener noreferrer">Instagram: @celuctus</a>
-    </p>
-    <p>© 2026 CELUCTUS. All Rights Reserved.</p>
-</footer>
+restoreSession();
 
+</script>
 </body>
 </html>
