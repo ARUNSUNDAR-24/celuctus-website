@@ -841,6 +841,14 @@ function formatMoney(amount) {
   }).format(amount);
 }
 
+// Display dates as DD-MM-YYYY while keeping database dates in YYYY-MM-DD.
+function formatInvoiceDate(value) {
+  if (!value) return "";
+  const parts = String(value).slice(0, 10).split("-");
+  if (parts.length !== 3) return String(value);
+  return parts[2] + "-" + parts[1] + "-" + parts[0];
+}
+
 // ========================================
 // PERMANENT BILL NUMBER
 // Generated from the invoice's saved created_at timestamp.
@@ -991,9 +999,9 @@ async function loadInvoices() {
       const tr = document.createElement("tr");
 
       const values = [
-        "Invoice No: " + getBillNumber(invoice),
+        "INVOICE NO: " + getBillNumber(invoice),
         invoice.invoice_to,
-        invoice.invoice_date,
+        formatInvoiceDate(invoice.invoice_date),
         formatMoney(Number(invoice.total)),
         creator ? creator.name : "Founder"
       ];
@@ -1070,8 +1078,8 @@ function printInvoice(invoice) {
       <h2 class="print-invoice-title">INVOICE</h2>
 
       <div class="print-details">
-        <div><strong>Invoice No:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
-        <div><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</div>
+        <div><strong>INVOICE NO:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
+        <div><strong>Date:</strong> ${escapeHTML(formatInvoiceDate(invoice.invoice_date))}</div>
         <div><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</div>
       </div>
 
