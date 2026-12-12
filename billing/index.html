@@ -841,6 +841,23 @@ function formatMoney(amount) {
   }).format(amount);
 }
 
+// Generate Bill No in DDMMYYYYHHMMSS format using the invoice creation time.
+function getBillNumber(invoice) {
+  const date = invoice.created_at ? new Date(invoice.created_at) : new Date();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(date);
+  const value = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${value.day}${value.month}${value.year}${value.hour}${value.minute}${value.second}`;
+}
+
 // ========================================
 // SAVE INVOICE
 // ========================================
@@ -960,7 +977,7 @@ async function loadInvoices() {
       const tr = document.createElement("tr");
 
       const values = [
-        "#" + invoice.id,
+        getBillNumber(invoice),
         invoice.invoice_to,
         invoice.invoice_date,
         formatMoney(Number(invoice.total)),
@@ -1039,7 +1056,7 @@ function printInvoice(invoice) {
       <h2 class="print-invoice-title">INVOICE</h2>
 
       <div class="print-details">
-        <div><strong>Invoice No:</strong> #${escapeHTML(invoice.id)}</div>
+        <div><strong>Bill No:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
         <div><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</div>
         <div><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</div>
       </div>
