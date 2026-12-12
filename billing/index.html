@@ -991,7 +991,7 @@ async function loadInvoices() {
       const tr = document.createElement("tr");
 
       const values = [
-        "BILL NO: " + getBillNumber(invoice),
+        "Invoice No: " + getBillNumber(invoice),
         invoice.invoice_to,
         invoice.invoice_date,
         formatMoney(Number(invoice.total)),
@@ -1070,7 +1070,7 @@ function printInvoice(invoice) {
       <h2 class="print-invoice-title">INVOICE</h2>
 
       <div class="print-details">
-        <div><strong>BILL NO:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
+        <div><strong>Invoice No:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
         <div><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</div>
         <div><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</div>
       </div>
