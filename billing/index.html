@@ -841,9 +841,17 @@ function formatMoney(amount) {
   }).format(amount);
 }
 
-// Generate Bill No in DDMMYYYYHHMMSS format using the invoice creation time.
+// ========================================
+// PERMANENT BILL NUMBER
+// Generated from the invoice's saved created_at timestamp.
+// Format: DDMMYYYYHHMMSS (Indian Standard Time)
+// ========================================
+
 function getBillNumber(invoice) {
-  const date = invoice.created_at ? new Date(invoice.created_at) : new Date();
+  if (!invoice || !invoice.created_at) {
+    return "PENDING";
+  }
+
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     day: "2-digit",
@@ -853,9 +861,15 @@ function getBillNumber(invoice) {
     minute: "2-digit",
     second: "2-digit",
     hourCycle: "h23"
-  }).formatToParts(date);
-  const value = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  return `${value.day}${value.month}${value.year}${value.hour}${value.minute}${value.second}`;
+  }).formatToParts(new Date(invoice.created_at));
+
+  const values = {};
+  parts.forEach(part => {
+    if (part.type !== "literal") values[part.type] = part.value;
+  });
+
+  return values.day + values.month + values.year +
+    values.hour + values.minute + values.second;
 }
 
 // ========================================
@@ -977,7 +991,7 @@ async function loadInvoices() {
       const tr = document.createElement("tr");
 
       const values = [
-        getBillNumber(invoice),
+        "BILL NO: " + getBillNumber(invoice),
         invoice.invoice_to,
         invoice.invoice_date,
         formatMoney(Number(invoice.total)),
@@ -1056,7 +1070,7 @@ function printInvoice(invoice) {
       <h2 class="print-invoice-title">INVOICE</h2>
 
       <div class="print-details">
-        <div><strong>Bill No:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
+        <div><strong>BILL NO:</strong> ${escapeHTML(getBillNumber(invoice))}</div>
         <div><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</div>
         <div><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</div>
       </div>
