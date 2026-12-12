@@ -344,52 +344,135 @@ footer {
   font-size: 12px;
 }
 
-/* PRINT */
+/* ========================================
+   CELUCTUS PREMIUM INVOICE
+======================================== */
 
-@media print {
-  body {
-    background: white;
-  }
+@page { size: A4; margin: 12mm; }
 
-  #loginScreen,
-  .topbar,
-  .welcome,
-  .stats,
-  #invoiceForm,
-  #historyPanel,
-  footer,
-  .no-print {
-    display: none !important;
-  }
-
-  #printArea {
-    display: block !important;
-  }
-}
-
-#printArea {
-  display: none;
-}
+#printArea { display: none; }
 
 .print-sheet {
-  padding: 30px;
-  color: #222;
+  width: 100%;
+  color: #21143b;
+  font-family: Arial, sans-serif;
+  background: #fff;
 }
 
-.print-sheet h1 {
-  color: var(--purple);
+.print-brandbar {
+  background: #21143b;
+  color: white;
+  padding: 24px 28px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.print-logo {
+  width: 85px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.print-brand-name {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 7px;
+}
+
+.print-tagline {
+  color: #c9aaff;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 3px;
 }
 
+.print-invoice-title {
+  color: #4b2e83;
+  font-size: 25px;
+  margin: 28px 0 18px;
+}
+
+.print-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 25px;
+  background: #f7f4fb;
+  padding: 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .print-sheet table {
-  margin-top: 25px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 28px;
+}
+
+.print-sheet th {
+  background: #21143b;
+  color: white;
+  padding: 13px;
+  font-size: 12px;
+}
+
+.print-sheet td {
+  padding: 13px;
+  border-bottom: 1px solid #e8e1f0;
+  font-size: 13px;
 }
 
 .print-total {
   text-align: right;
   margin-top: 25px;
-  font-size: 20px;
-  font-weight: bold;
+  padding: 18px;
+  background: #f2ebfa;
+  color: #4b2e83;
+  font-size: 21px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.print-thankyou {
+  margin-top: 35px;
+  text-align: center;
+  font-size: 14px;
+  color: #4b2e83;
+  font-weight: 600;
+}
+
+.print-contact {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 2px solid #4b2e83;
+  text-align: center;
+  font-size: 12px;
+  line-height: 2;
+  color: #514766;
+}
+
+.print-contact strong { color: #4b2e83; }
+
+@media print {
+  html, body { background: white !important; }
+  #loginScreen,
+  #dashboard > .topbar,
+  #dashboard > main > :not(#printArea),
+  #dashboard > footer { display: none !important; }
+  #dashboard, main.container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #printArea { display: block !important; }
+  .print-brandbar, .print-sheet th, .print-total {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
 
 @media(max-width:700px) {
@@ -928,10 +1011,6 @@ function escapeHTML(value) {
 }
 
 function printInvoice(invoice) {
-  const creator = Object.values(founders).find(
-    founder => founder.id === invoice.created_by
-  );
-
   const items = Array.isArray(invoice.items) ? invoice.items : [];
 
   const rows = items.map(item => `
@@ -945,14 +1024,25 @@ function printInvoice(invoice) {
 
   document.getElementById("printArea").innerHTML = `
     <div class="print-sheet">
-      <h1>CELUCTUS</h1>
-      <p>INVOICE</p>
-      <hr style="margin:20px 0">
+      <div class="print-brandbar">
+        <img
+          class="print-logo"
+          src="https://arunsundar-24.github.io/celuctus-website/assets/celuctus-logo.png"
+          alt="CELUCTUS Logo"
+        >
+        <div>
+          <div class="print-brand-name">CELUCTUS</div>
+          <div class="print-tagline">DESIGN • PRINT • CREATE</div>
+        </div>
+      </div>
 
-      <p><strong>Invoice No:</strong> #${escapeHTML(invoice.id)}</p>
-      <p><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</p>
-      <p><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</p>
-      <p><strong>Created By:</strong> ${escapeHTML(creator ? creator.name : "Founder")}</p>
+      <h2 class="print-invoice-title">INVOICE</h2>
+
+      <div class="print-details">
+        <div><strong>Invoice No:</strong> #${escapeHTML(invoice.id)}</div>
+        <div><strong>Date:</strong> ${escapeHTML(invoice.invoice_date)}</div>
+        <div><strong>Invoice To:</strong> ${escapeHTML(invoice.invoice_to)}</div>
+      </div>
 
       <table>
         <thead>
@@ -970,8 +1060,13 @@ function printInvoice(invoice) {
         Total: ${formatMoney(Number(invoice.total))}
       </div>
 
-      <hr style="margin:35px 0">
-      <p>Thank you for choosing CELUCTUS.</p>
+      <div class="print-thankyou">Thank you for choosing CELUCTUS.</div>
+
+      <div class="print-contact">
+        <strong>Email:</strong> celuctus@gmail.com<br>
+        <strong>Instagram:</strong> @celuctus<br><br>
+        CELUCTUS | DESIGN • PRINT • CREATE
+      </div>
     </div>
   `;
 
