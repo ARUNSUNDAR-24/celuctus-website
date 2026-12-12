@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1070,7 +1071,15 @@ function printInvoice(invoice) {
     </div>
   `;
 
-  window.print();
+  // Wait until the CELUCTUS logo has loaded before opening print.
+  const logo = document.querySelector("#printArea .print-logo");
+
+  if (!logo || logo.complete) {
+    window.print();
+  } else {
+    logo.addEventListener("load", () => window.print(), { once: true });
+    logo.addEventListener("error", () => window.print(), { once: true });
+  }
 }
 
 // ========================================
